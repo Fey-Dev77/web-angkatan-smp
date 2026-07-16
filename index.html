@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Angkatan 10</title>
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    html.no-scroll,
+    html.no-scroll body {
+      overflow: hidden !important;
+      height: 100%;
+    }
+
+    body {
+      background: #0d0d0d;
+      color: white;
+      overflow-x: hidden;
+      width: 100%;
+      max-width: 100vw;
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0
+      }
+
+      to {
+        opacity: 1
+      }
+    }
+
+    header {
+      height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px clamp(16px, 5vw, 60px);
+      background-image: linear-gradient(rgba(0, 0, 0, 0.93), rgba(0, 0, 0, 0.74)), url("alexandre.avif");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    header h1 {
+      font-size: clamp(32px, 8vw, 94px);
+      margin-bottom: 20px;
+      letter-spacing: clamp(2px, 1vw, 5px);
+      word-break: break-word;
+    }
+
+    header p {
+      font-size: clamp(18px, 4vw, 40px);
+      color: #cfcfcf;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      padding: clamp(10px, 2vw, 15px) clamp(18px, 3vw, 30px);
+      border: none;
+      border-radius: 15px;
+      margin: 8px;
+      font-size: clamp(14px, 2vw, 18px);
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-primary {
+      background: white;
+      color: black;
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.05);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: white;
+      color: black;
+    }
+
+    section {
+      padding: clamp(40px, 8vw, 80px) clamp(16px, 10%, 10%);
+      width: 100%;
+    }
+
+    /* ====== GARIS PEMBATAS ANTAR SECTION ====== */
+    .section-divider {
+      height: 2px;
+      background: linear-gradient(to right, transparent, rgba(235, 235, 235, 0.55), transparent);
+      margin: 0 10%;
+    }
+
+    .title {
+      font-size: clamp(28px, 5vw, 60px);
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .about {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-text {
+      flex: 1;
+      min-width: min(300px, 100%);
+    }
+
+    .about-box {
+      flex: 1;
+      min-width: min(300px, 100%);
+      background: #1a1a1a;
+      padding: clamp(20px, 4vw, 40px);
+      border-radius: 25px;
+      text-align: center;
+      border: 1px solid #333;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 30px;
+    }
+
+    /* ====== 3D CAROUSEL ====== */
+    .carousel3d-scene {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 0 100px;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .carousel3d-wrapper {
+      perspective: 2000px;
+      width: clamp(220px, 60vw, 340px);
+      height: clamp(280px, 70vw, 400px);
+      position: relative;
+      margin-bottom: clamp(40px, 10vw, 60px);
+      touch-action: pan-y;
+    }
+
+    .carousel3d-ring {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      transform-style: preserve-3d;
+      transition: transform 1.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .carousel3d-item {
+      position: absolute;
+      width: clamp(220px, 55vw, 340px);
+      height: clamp(220px, 55vw, 340px);
+      left: 0;
+      top: clamp(30px, 8vw, 60px);
+      border-radius: 20px;
+      overflow: hidden;
+      backface-visibility: hidden;
+      border: 5px solid #333;
+      cursor: pointer;
+      transition: border-color 0.3s;
+    }
+
+    .carousel3d-item.active-card {
+      border-color: rgb(126, 126, 126);
+      border-radius: 30px;
+    }
+
+    .carousel3d-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    /* ====== EVENTS ====== */
+    .events {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: 20px;
+      width: 100%;
+    }
+
+    .event-card {
+      background: #151515;
+      border: 1px solid #333;
+      padding: clamp(16px, 3vw, 30px);
+      border-radius: 40px;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .event-card:hover {
+      border-color: white;
+    }
+
+    /* ====== QUOTE SECTION ====== */
+    .quote {
+      text-align: center;
+      font-size: clamp(18px, 3vw, 32px);
+      font-style: italic;
+      color: #ccc;
+      line-height: 1.6;
+    }
+
+    .quote1 {
+      text-align: center;
+      font-size: clamp(22px, 3.5vw, 40px);
+      font-style: italic;
+      color: #bbb;
+      line-height: 1.6;
+      margin-top: 40px;
+    }
+
+    .kata {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: clamp(16px, 3vw, 40px);
+      font-size: clamp(14px, 2vw, 22px);
+      font-style: italic;
+      color: #ccc;
+      line-height: 1.6;
+      margin-top: 40px;
+      text-align: center;
+      padding: 0 clamp(12px, 3vw, 40px);
+    }
+
+    .kata22,
+    .kata23,
+    .kata24 {
+      flex: 1;
+      min-width: min(200px, 100%);
+    }
+
+    .kata25 {
+      font-size: clamp(18px, 3vw, 32px);
+    }
+
+    /* ====== HIDDEN / SHOW ANIMATION ====== */
+    .hidden {
+      opacity: 0;
+      transform: translateY(80px);
+      transition: all 1s ease;
+    }
+
+    .show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ====== MODALS ====== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .galeri-modal-box {
+      background: #111;
+      border: 1px solid #2a2a2a;
+      border-radius: 20px;
+      max-width: 90vw;
+      max-height: 90vh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .galeri-modal-box img {
+      max-width: 88vw;
+      max-height: 72vh;
+      object-fit: contain;
+      border-radius: 16px;
+      display: block;
+    }
+
+    .galeri-modal-box .foto-placeholder {
+      width: 100%;
+      max-width: 88vw;
+      height: 300px;
+      background: #1e1e1e;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #fff;
+    }
+
+    .modal-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 10px 20px 20px;
+    }
+
+    .modal-nav-btn {
+      background: #1a1a1a;
+      border: 1px solid #333;
+      color: #fff;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .modal-nav-btn:hover {
+      background: #2a2a2a;
+      border-color: #fff;
+    }
+
+    .modal-nav-counter {
+      font-size: 16px;
+      color: #555;
+      min-width: 50px;
+      text-align: center;
+    }
+
+    .event-modal-box {
+      background: #111;
+      border: 1px solid #2a2a2a;
+      border-radius: 20px;
+      width: min(1520px, 92vw);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: row;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .event-modal-foto {
+      width: 45%;
+      flex-shrink: 0;
+      background: #1a1a1a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 300px;
+      overflow: hidden;
+    }
+
+    .event-modal-foto img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .event-modal-foto .foto-placeholder {
+      width: 100%;
+      height: 100%;
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: #444;
+    }
+
+    .event-modal-info {
+      flex: 1;
+      padding: clamp(20px, 3vw, 40px) clamp(16px, 3vw, 36px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow-y: auto;
+      max-height: 90vh;
+    }
+
+    .event-modal-info h2 {
+      font-size: clamp(18px, 2.5vw, 28px);
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .event-modal-info .event-modal-tanggal {
+      font-size: clamp(13px, 1.5vw, 16px);
+      color: #555;
+      margin-bottom: 24px;
+    }
+
+    .event-modal-info .event-modal-desc {
+      font-size: clamp(14px, 1.8vw, 18px);
+      color: #ccc;
+      line-height: 1.8;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      background: none;
+      border: none;
+      color: #555;
+      font-size: 22px;
+      cursor: pointer;
+      transition: color 0.2s;
+      z-index: 10;
+    }
+
+    .modal-close:hover {
+      color: #fff;
+    }
+
+    @keyframes modalIn {
+      from {
+        transform: scale(0.88) translateY(20px);
+        opacity: 0
+      }
+
+      to {
+        transform: scale(1) translateY(0);
+        opacity: 1
+      }
+    }
+
+    .flip-out {
+      animation: flipOut 0.2s ease forwards;
+    }
+
+    .flip-in {
+      animation: flipIn 0.2s ease forwards;
+    }
+
+    @keyframes flipOut {
+      from {
+        transform: rotateY(0deg) scale(1);
+        opacity: 1
+      }
+
+      to {
+        transform: rotateY(90deg) scale(0.88);
+        opacity: 0
+      }
+    }
+
+    @keyframes flipIn {
+      from {
+        transform: rotateY(-90deg) scale(0.88);
+        opacity: 0
+      }
+
+      to {
+        transform: rotateY(0deg) scale(1);
+        opacity: 1
+      }
+    }
+
+    /* ====== ZOOM OVERLAY ====== */
+    .zoom-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      z-index: 99999;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .zoom-overlay.open {
+      display: flex;
+    }
+
+    .zoom-overlay img {
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 20px;
+      object-fit: contain;
+      animation: zoomIn 0.3s ease;
+    }
+
+    @keyframes zoomIn {
+      from {
+        transform: scale(0.85);
+        opacity: 0
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1
+      }
+    }
+
+    .zoom-close {
+      position: fixed;
+      top: 20px;
+      right: 28px;
+      background: none;
+      border: none;
+      color: #aaa;
+      font-size: 32px;
+      cursor: pointer;
+      z-index: 100000;
+    }
+
+    .zoom-close:hover {
+      color: white;
+    }
+
+    /* ====== SOUND BTN ====== */
+    #soundBtn {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 52px;
+      height: 52px;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 99998;
+      font-size: 22px;
+      transition: 0.2s;
+    }
+
+    #soundBtn:hover {
+      border-color: white;
+      background: #2a2a2a;
+    }
+
+    /* ====== SPLASH SCREEN ====== */
+    #splashScreen {
+      position: fixed;
+      inset: 0;
+      background: #0d0d0d;
+      z-index: 999999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      transition: opacity 0.8s ease;
+    }
+
+    #splashContent {
+      text-align: center;
+      animation: fadeIn 1.2s ease;
+      padding: 0 clamp(16px, 5vw, 40px);
+      width: 100%;
+    }
+
+    #splashTitle {
+      font-size: clamp(24px, 6vw, 72px);
+      font-weight: 800;
+      letter-spacing: clamp(3px, 1vw, 8px);
+      color: white;
+      margin-bottom: 16px;
+      word-break: break-word;
+    }
+
+    #splashSub {
+      font-size: clamp(13px, 2vw, 22px);
+      color: #666;
+      letter-spacing: clamp(1px, 0.5vw, 3px);
+      margin-bottom: 60px;
+    }
+
+    #splashBtn {
+      background: transparent;
+      border: 1px solid #444;
+      color: #aaa;
+      padding: clamp(12px, 2vw, 16px) clamp(28px, 5vw, 48px);
+      font-size: clamp(13px, 1.5vw, 18px);
+      letter-spacing: clamp(2px, 0.5vw, 4px);
+      border-radius: 50px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #splashBtn:hover {
+      border-color: white;
+      color: white;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+    }
+
+    footer {
+      border-top: 1px solid #222;
+      padding: 30px;
+      text-align: center;
+      color: #666;
+    }
+
+    /* ====== MOBILE: event modal stack ====== */
+    @media (max-width: 600px) {
+      .event-modal-box {
+        flex-direction: column;
+        max-height: 92vh;
+        overflow-y: auto;
+      }
+
+      .event-modal-foto {
+        width: 100%;
+        min-height: 180px;
+        max-height: 220px;
+      }
+
+      .event-modal-info {
+        padding: 20px 16px;
+        max-height: none;
+      }
+    }
+
+
+    .btn-instagram {
+      background: linear-gradient(45deg,
+          #f09433,
+          #e6683c,
+          #dc2743,
+          #cc2366,
+          #bc1888);
+      color: white;
+      border: none;
+    }
+
+    .btn-instagram:hover {
+      transform: scale(1.05);
+    }
+
+
+    .ig-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      width: 60px;
+      height: 50px;
+
+      border: none;
+      border-radius: 15px;
+
+      background: linear-gradient(45deg,
+          #f09433,
+          #e6683c,
+          #dc2743,
+          #cc2366,
+          #bc1888);
+
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .ig-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .ig-btn svg {
+      width: 28px;
+      height: 28px;
+      fill: white;
+    }
+
+    /* HP */
+    @media (max-width: 600px) {
+      .ig-btn {
+        width: 52px;
+        height: 46px;
+      }
+
+      .ig-btn svg {
+        width: 24px;
+        height: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>ALEXANDRE DUMAS</h1>
+    <p>"Angkatan 10"</p>
+    <div style="display:flex;justify-content:center;align-items:center;gap:3px;flex-wrap:wrap;">
+
+      <button class="btn btn-primary" onclick="pindahHalaman('profil-siswa.html')">
+        Profil Siswa
+      </button>
+
+      <button class="btn btn-secondary" onclick="scrollToTentang()">
+        Tentang Kami
+      </button>
+
+      <button class="ig-btn" onclick="window.open('https://www.instagram.com/9th_alexandre.d','_blank')">
+
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path
+            d="M7.75 2C4.574 2 2 4.574 2 7.75v8.5C2 19.426 4.574 22 7.75 22h8.5C19.426 22 22 19.426 22 16.25v-8.5C22 4.574 19.426 2 16.25 2h-8.5zm0 2h8.5A3.75 3.75 0 0 1 20 7.75v8.5A3.75 3.75 0 0 1 16.25 20h-8.5A3.75 3.75 0 0 1 4 16.25v-8.5A3.75 3.75 0 0 1 7.75 4zm8.75 1a1.25 1.25 0 1 0 0 2.5A1.25 1.25 0 0 0 16.5 5zM12 7a5 5 0 1 0 0 10a5 5 0 0 0 0-10zm0 2a3 3 0 1 1 0 6a3 3 0 0 1 0-6z" />
+        </svg>
+
+      </button>
+
+    </div>
+  </header>
+
+  <div class="section-divider"></div>
+
+  <section id="tentang" class="hidden"
+    style="background:#0d0d0d; border-bottom:1px solid #222; min-height:100vh; display:flex; flex-direction:column; justify-content:center;">
+    <h2 class="title">Tentang Angkatan</h2>
+    <div class="about">
+      <div class="about-text">
+        <p style="font-size:clamp(15px,2vw,30px);line-height:1.8;color:#ccc;">
+          Angkatan ke 10 dari Spring Garden School yaitu Alexandre Dumas adalah angkatan yang solid,
+          kreatif, dan penuh ambisi. Website ini dibuat untuk menyimpan kenangan, dokumentasi kegiatan,
+          dan perjalanan kami selama sekolah di Spring Garden School.
+        </p>
+      </div>
+      <div class="about-box">
+        <h1 style="font-size:clamp(40px,6vw,80px);">2 7</h1>
+        <p style="font-size:clamp(13px,1.5vw,22px);">Total Siswa</p>
+        <div class="stats">
+          <div>
+            <h2 style="font-size:clamp(22px,3vw,40px);">9</h2>
+            <p style="font-size:clamp(12px,1.2vw,20px);">Kelas</p>
+          </div>
+          <div>
+            <h2 style="font-size:clamp(22px,3vw,40px);">10+</h2>
+            <p style="font-size:clamp(12px,1.2vw,20px);">Event</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <section class="hidden" style="background:#111;">
+    <h2 class="title">Galeri Kenangan</h2>
+    <div class="carousel3d-scene">
+      <div class="carousel3d-wrapper" id="carousel3dWrapper">
+        <div class="carousel3d-ring" id="carousel3dRing"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <section>
+    <h2 class="title">Important Events</h2>
+    <div class="events">
+      <div class="event-card" data-index="0" data-nama="KTI" data-tanggal="11 Mei 2026" data-foto="GG6.jpeg"
+        data-desc="The Last Project But Not The last Dream, See You On Top Guys ♡✧˚ ༘ ⋆｡♡˚">
+        <h2>KTI</h2><br>
+        <p>11 Mei 2026</p>
+      </div>
+      <div class="event-card" data-index="1" data-nama="Perpisahan" data-tanggal="21 Mei 2026"
+        data-foto="foto perpisahan.jpeg"
+        data-desc="Not Goodbye, Just See You In The Next Chapter. Farewell is not the end, but the beginning of a new adventure. Let's celebrate this beautiful moment with joy and sweet memories with our beloved friends ♾️🫂❤️‍🩹">
+        <h2>Perpisahan</h2><br>
+        <p>21 Mei 2026</p>
+      </div>
+      <div class="event-card" data-index="2" data-nama="Graduation" data-tanggal="13 Juni 2026" data-foto="GG4.jpeg"
+        data-desc="The End Of An Era, The Beginning Of Everything🎓 ݁#10">
+        <h2>Graduation</h2><br>
+        <p>13 Juni 2026</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <section style="background:#111;">
+    <div class="quote">A place where memories stay, even when we move on ♡✧˚</div>
+    <div class="kata">
+      <div class="kata22">꒰ྀི১ Jus jus apa yang ga enak. JUST FRIEND! ໒꒱ིྀ</div>
+      <div class="kata23">Yah kasian kena FriendZone♛</div>
+      <div class="kata24">We called it friendship because neither of us was brave enough to call it anything else.</div>
+    </div>
+    <div class="quote1">
+      <div class="kata25">"꧁GoodBye 𓆩༺✧༻𓆪 My Lost 𝒜𝓃𝑔ℯ𝓁 ꧂"</div>
+    </div>
+  </section>
+
+  <footer>© 2026/Angkatan 10 • Alexandre Dumas</footer>
+
+  <!-- GALERI MODAL -->
+  <div class="modal-overlay" id="galeriOverlay">
+    <div class="galeri-modal-box" id="galeriModal">
+      <button class="modal-close" onclick="tutupGaleri()">&#x2715;</button>
+      <div id="galeriKonten"></div>
+      <div class="galeri-caption" id="galeriCaption"></div>
+      <div class="modal-nav">
+        <button class="modal-nav-btn" onclick="navGaleri(-1)">&#9664;</button>
+        <span class="modal-nav-counter" id="galeriCounter"></span>
+        <button class="modal-nav-btn" onclick="navGaleri(1)">&#9654;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EVENT MODAL -->
+  <div class="modal-overlay" id="eventOverlay">
+    <div class="event-modal-box" id="eventModal">
+      <button class="modal-close" onclick="tutupEvent()">&#x2715;</button>
+      <div class="event-modal-foto" id="eventFoto"></div>
+      <div class="event-modal-info">
+        <h2 id="eventNama"></h2>
+        <div class="event-modal-tanggal" id="eventTanggal"></div>
+        <div class="event-modal-desc" id="eventDesc"></div>
+        <div class="modal-nav" style="margin-top:32px;padding:0;">
+          <button class="modal-nav-btn" onclick="navEvent(-1)">&#9664;</button>
+          <span class="modal-nav-counter" id="eventCounter"></span>
+          <button class="modal-nav-btn" onclick="navEvent(1)">&#9654;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ZOOM OVERLAY -->
+  <div class="zoom-overlay" id="zoomOverlay">
+    <button class="zoom-close" onclick="tutupZoom()">&#x2715;</button>
+    <img id="zoomImg" src="" alt="">
+  </div>
+
+  <!-- SOUND -->
+  <div id="soundBtn" onclick="toggleSound()" title="Toggle Music">
+    <span id="soundIcon">🔊</span>
+  </div>
+  <audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- SPLASH -->
+  <div id="splashScreen">
+    <div id="splashContent">
+      <div id="splashTitle">ALEXANDRE DUMAS</div>
+      <div id="splashSub">Angkatan 10 • Spring Garden School</div>
+      <button id="splashBtn" onclick="masukWebsite()">✦ Enter ✦</button>
+    </div>
+  </div>
+
+  <script>
+    function scrollToTentang() { document.getElementById("tentang").scrollIntoView({ behavior: "smooth" }); }
+    window.onbeforeunload = () => window.scrollTo(0, 0);
+    window.onload = () => window.scrollTo(0, 0);
+
+    function pindahHalaman(url) {
+      localStorage.setItem('musicOn', isPlaying);
+      localStorage.setItem('musicTime', music.currentTime);
+      document.body.style.transition = "opacity 0.3s ease";
+      document.body.style.opacity = "0";
+      setTimeout(() => { window.location.href = url; }, 300);
+    }
+
+    const hiddenEls = document.querySelectorAll('.hidden');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+    });
+    hiddenEls.forEach(el => observer.observe(el));
+
+    // GALERI MODAL
+    const galeriCards = Array.from(document.querySelectorAll('.photo'));
+    let galeriIdx = 0;
+    galeriCards.forEach(card => { card.addEventListener('click', () => { galeriIdx = parseInt(card.dataset.index); bukaGaleri(); }); });
+    function bukaGaleri() { isiGaleri(); document.getElementById("galeriOverlay").classList.add("open"); }
+    function isiGaleri() {
+      const card = galeriCards[galeriIdx];
+      const img = card.querySelector('img');
+      const caption = card.dataset.caption || "";
+      const konten = document.getElementById("galeriKonten");
+      if (img) { konten.innerHTML = `<img src="${img.src}" alt="${caption}">`; }
+      else { konten.innerHTML = `<div class="foto-placeholder">${caption || "Foto belum ditambahkan"}</div>`; }
+      document.getElementById("galeriCaption").textContent = caption;
+      document.getElementById("galeriCounter").textContent = `${galeriIdx + 1} / ${galeriCards.length}`;
+    }
+    function navGaleri(arah) { flipAnim(document.getElementById("galeriModal"), () => { galeriIdx = (galeriIdx + arah + galeriCards.length) % galeriCards.length; isiGaleri(); }); }
+    function tutupGaleri() { document.getElementById("galeriOverlay").classList.remove("open"); }
+
+    // EVENT MODAL
+    const eventCards = Array.from(document.querySelectorAll('.event-card'));
+    let eventIdx = 0;
+    eventCards.forEach(card => { card.addEventListener('click', () => { eventIdx = parseInt(card.dataset.index); bukaEvent(); }); });
+    function bukaEvent() { isiEvent(); document.getElementById("eventOverlay").classList.add("open"); }
+    function isiEvent() {
+      const card = eventCards[eventIdx];
+      const foto = card.dataset.foto || "";
+      document.getElementById("eventNama").textContent = card.dataset.nama || "";
+      document.getElementById("eventTanggal").textContent = card.dataset.tanggal || "";
+      document.getElementById("eventDesc").textContent = card.dataset.desc || "";
+      document.getElementById("eventCounter").textContent = `${eventIdx + 1} / ${eventCards.length}`;
+      const fotoEl = document.getElementById("eventFoto");
+      if (foto) { fotoEl.innerHTML = `<img src="${foto}" alt="${card.dataset.nama}">`; }
+      else { fotoEl.innerHTML = `<div class="foto-placeholder">Foto belum<br>ditambahkan</div>`; }
+    }
+    function navEvent(arah) { flipAnim(document.getElementById("eventModal"), () => { eventIdx = (eventIdx + arah + eventCards.length) % eventCards.length; isiEvent(); }); }
+    function tutupEvent() { document.getElementById("eventOverlay").classList.remove("open"); }
+
+    function flipAnim(el, callback) {
+      el.classList.remove("flip-out", "flip-in"); void el.offsetWidth; el.classList.add("flip-out");
+      setTimeout(() => { callback(); el.classList.remove("flip-out"); void el.offsetWidth; el.classList.add("flip-in"); setTimeout(() => el.classList.remove("flip-in"), 200); }, 200);
+    }
+
+    document.getElementById("galeriOverlay").addEventListener("click", function (e) { if (e.target === this) tutupGaleri(); });
+    document.getElementById("eventOverlay").addEventListener("click", function (e) { if (e.target === this) tutupEvent(); });
+    document.addEventListener("keydown", e => {
+      if (document.getElementById("galeriOverlay").classList.contains("open")) { if (e.key === "ArrowLeft") navGaleri(-1); if (e.key === "ArrowRight") navGaleri(1); if (e.key === "Escape") tutupGaleri(); }
+      if (document.getElementById("eventOverlay").classList.contains("open")) { if (e.key === "ArrowLeft") navEvent(-1); if (e.key === "ArrowRight") navEvent(1); if (e.key === "Escape") tutupEvent(); }
+    });
+  </script>
+
+  <script>
+    (function () {
+      const photos = [
+        { src: "Galeri 1.jpeg" },
+        { src: "Galeri 2.jpeg" },
+        { src: "Galeri 3.jpeg" },
+        { src: "Galeri 4.jpeg" },
+        { src: "Galeri 5.jpeg" },
+        { src: "Galeri 6.jpeg" },
+        { src: "Galeri 7.jpeg" },
+        { src: "Galeri 8.jpeg" },
+        { src: "Galeri 9.jpeg" },
+        { src: "Galeri 10.jpeg" },
+        { src: "Galeri 11.jpeg" },
+        { src: "Galeri 12.jpeg" },
+      ];
+
+      const n = photos.length;
+      const angleStep = 360 / n;
+
+      // Radius dinamis berdasar lebar layar
+      function getRadius() {
+        const w = window.innerWidth;
+        if (w < 400) return 420;
+        if (w < 600) return 550;
+        return 750;
+      }
+
+      let cur3d = 0;
+      const ring = document.getElementById('carousel3dRing');
+      const wrapper = document.getElementById('carousel3dWrapper');
+
+      photos.forEach((p, i) => {
+        const el = document.createElement('div');
+        el.className = 'carousel3d-item';
+        el.innerHTML = `<img src="${p.src}" alt="Galeri ${i + 1}">`;
+        el.addEventListener('click', () => {
+          if (i === cur3d) { bukaZoom(p.src); }
+          else {
+            let diff = i - cur3d;
+            if (diff > n / 2) diff -= n;
+            if (diff < -n / 2) diff += n;
+            spin3d(diff > 0 ? 1 : -1);
+          }
+        });
+        ring.appendChild(el);
+      });
+
+      function positionItems() {
+        const r = getRadius();
+        document.querySelectorAll('.carousel3d-item').forEach((el, i) => {
+          el.style.transform = `rotateY(${i * angleStep}deg) translateZ(${r}px)`;
+        });
+      }
+
+      function updateRing() {
+        ring.style.transform = `rotateY(${-cur3d * angleStep}deg)`;
+        document.querySelectorAll('.carousel3d-item').forEach((el, i) => {
+          el.classList.toggle('active-card', i === cur3d);
+        });
+      }
+
+      window.spin3d = function (dir) {
+        cur3d = ((cur3d + dir) % n + n) % n;
+        updateRing();
+      };
+
+      window.bukaZoom = function (src) {
+        document.getElementById('zoomImg').src = src;
+        document.getElementById('zoomOverlay').classList.add('open');
+      };
+
+      window.tutupZoom = function () {
+        document.getElementById('zoomOverlay').classList.remove('open');
+      };
+
+      document.getElementById('zoomOverlay').addEventListener('click', function (e) {
+        if (e.target === this) tutupZoom();
+      });
+
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') tutupZoom(); });
+
+      // ====== AUTO-ROTATE + PAUSE SAAT DISENTUH ======
+      let autoSpinTimer = null;
+      let resumeTimer = null;
+
+      function mulaiAutoSpin() {
+        if (autoSpinTimer) clearInterval(autoSpinTimer);
+        autoSpinTimer = setInterval(() => spin3d(1), 3500);
+      }
+
+      function pauseAutoSpin() {
+        if (autoSpinTimer) { clearInterval(autoSpinTimer); autoSpinTimer = null; }
+        if (resumeTimer) clearTimeout(resumeTimer);
+      }
+
+      function jadwalkanResume() {
+        if (resumeTimer) clearTimeout(resumeTimer);
+        resumeTimer = setTimeout(() => { mulaiAutoSpin(); }, 4000);
+      }
+
+      // ====== SWIPE / TOUCH UNTUK GESER CAROUSEL DI HP ======
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let isSwiping = false;
+
+      wrapper.addEventListener('touchstart', e => {
+        pauseAutoSpin();
+        const t = e.touches[0];
+        touchStartX = t.clientX;
+        touchStartY = t.clientY;
+        isSwiping = false;
+      }, { passive: true });
+
+      wrapper.addEventListener('touchmove', e => {
+        const t = e.touches[0];
+        const dx = t.clientX - touchStartX;
+        const dy = t.clientY - touchStartY;
+        if (Math.abs(dx) > Math.abs(dy)) {
+          isSwiping = true;
+        }
+      }, { passive: true });
+
+      wrapper.addEventListener('touchend', e => {
+        const t = e.changedTouches[0];
+        const dx = t.clientX - touchStartX;
+        const SWIPE_THRESHOLD = 40;
+        if (isSwiping && Math.abs(dx) > SWIPE_THRESHOLD) {
+          if (dx < 0) spin3d(1);
+          else spin3d(-1);
+        }
+        isSwiping = false;
+        jadwalkanResume();
+      }, { passive: true });
+
+      positionItems();
+      updateRing();
+      window.addEventListener('resize', () => { positionItems(); updateRing(); });
+      mulaiAutoSpin();
+    })();
+  </script>
+
+  <script>
+    const music = document.getElementById('bgMusic');
+    const icon = document.getElementById('soundIcon');
+    let isPlaying = localStorage.getItem('musicOn') !== 'false';
+
+    function updateIcon() { icon.textContent = isPlaying ? '🔊' : '🔇'; }
+
+    window.addEventListener('load', () => {
+      const savedTime = parseFloat(localStorage.getItem('musicTime') || '0');
+      music.volume = 0.4;
+      if (isPlaying) {
+        music.play().then(() => { music.currentTime = savedTime; }).catch(() => {
+          document.addEventListener('click', function startOnce() {
+            music.currentTime = savedTime;
+            music.play().catch(() => { });
+            document.removeEventListener('click', startOnce);
+          }, { once: true });
+        });
+      }
+      updateIcon();
+    });
+
+    function toggleSound() {
+      if (isPlaying) { music.pause(); isPlaying = false; }
+      else { music.volume = 0.4; music.play().catch(() => { }); isPlaying = true; }
+      localStorage.setItem('musicOn', isPlaying);
+      updateIcon();
+    }
+
+    updateIcon();
+
+    function masukWebsite() {
+      const splash = document.getElementById('splashScreen');
+      splash.style.opacity = '0';
+      music.volume = 0.4;
+      music.currentTime = parseFloat(localStorage.getItem('musicTime') || '0');
+      music.play().catch(() => { });
+      isPlaying = true;
+      localStorage.setItem('musicOn', 'true');
+      updateIcon();
+      setTimeout(() => { splash.style.display = 'none'; }, 800);
+      sessionStorage.setItem('sudahMasuk', 'true');
+      document.documentElement.classList.remove('no-scroll');
+      window.scrollTo(0, 0);
+    }
+
+    if (sessionStorage.getItem('sudahMasuk')) {
+      document.getElementById('splashScreen').style.display = 'none';
+      document.documentElement.classList.remove('no-scroll');
+    } else {
+      document.documentElement.classList.add('no-scroll');
+    }
+
+
+  </script>
+</body>
+
+</html>

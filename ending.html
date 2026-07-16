@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Final Chapter</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: black;
+            color: white;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* INTRO */
+
+        #intro {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: black;
+            z-index: 9999;
+            animation: introFade 5s forwards;
+            padding: 0 clamp(16px, 6vw, 60px);
+            width: 100%;
+        }
+
+        #intro h1 {
+            font-size: clamp(26px, 7vw, 80px);
+            letter-spacing: clamp(2px, 1.2vw, 8px);
+            margin-bottom: 15px;
+            word-break: break-word;
+            line-height: 1.15;
+            max-width: 100%;
+        }
+
+        #intro p {
+            color: #999;
+            font-size: clamp(13px, 2vw, 24px);
+        }
+
+        @keyframes introFade {
+
+            0% {
+                opacity: 1;
+            }
+
+            80% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+                visibility: hidden;
+            }
+
+        }
+
+        /* QUOTE (muncul duluan, sebelum credit) */
+
+        #quote {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+            font-size: clamp(28px, 5vw, 52px);
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 2s ease;
+            background: black;
+            z-index: 800;
+            pointer-events: none;
+        }
+
+        /* CREDIT */
+
+        #credits {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(900px, 90%);
+            text-align: center;
+            top: 100vh;
+            visibility: hidden;
+        }
+
+        #credits.roll {
+            visibility: visible;
+            animation: creditRoll 32s linear forwards;
+        }
+
+        @keyframes creditRoll {
+
+            from {
+                top: 100vh;
+            }
+
+            to {
+                top: -4500px;
+            }
+
+        }
+
+        .title {
+            font-size: clamp(34px, 6vw, 70px);
+            font-weight: 800;
+            letter-spacing: 8px;
+            margin-bottom: 40px;
+        }
+
+        .section {
+            margin: 70px 0;
+        }
+
+        .section h2 {
+            margin-bottom: 25px;
+            font-size: clamp(22px, 4vw, 34px);
+        }
+
+        .section p {
+            font-size: clamp(15px, 2vw, 22px);
+            line-height: 2;
+            color: #ddd;
+        }
+
+        /* VIDEO PENUTUP */
+
+        #endingVideoWrap {
+            position: fixed;
+            inset: 0;
+            background: black;
+            z-index: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1.2s ease;
+        }
+
+        #endingVideoWrap.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        #endingVideo {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: black;
+        }
+
+        /* BUTTON */
+
+        #homeBtn {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1s ease;
+            z-index: 901;
+            background: #f1f1f1;
+            color: #111;
+            font-weight: 600;
+        }
+
+        #homeBtn.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        #homeBtn:hover {
+            background: #fff;
+        }
+
+        /* STARS */
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: twinkle 3s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            from {
+                opacity: 0.2;
+            }
+
+            to {
+                opacity: 0.8;
+            }
+        }
+
+        @media(max-width:768px) {
+
+            #credits {
+                width: 95%;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <audio id="endingMusic" autoplay>
+        <source src="ending.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- INTRO -->
+
+    <div id="intro">
+
+        <h1>ALEXANDRE DUMAS</h1>
+
+        <p>The Final Chapter</p>
+
+    </div>
+
+    <!-- QUOTE (muncul duluan) -->
+
+    <div id="quote">
+
+        "27 Students.<br>
+        3 Years.<br>
+        One Story."
+
+    </div>
+
+    <!-- CREDIT -->
+
+    <div id="credits">
+
+        <div class="title">
+            ALEXANDRE DUMAS
+        </div>
+
+        <div class="section">
+
+            <h2>ANGKATAN 10</h2>
+            <h1>SMP</h1>
+
+            <p>Spring Garden School</p>
+
+        </div>
+
+        <div class="section">
+
+            <h2>STUDENTS</h2>
+
+            <div id="studentList"></div>
+
+        </div>
+
+        <div class="section">
+
+            <h2>SPECIAL THANKS</h2>
+
+            <p>Spring Garden School</p>
+            <p>Mrs Linda</p>
+            <p>Mrs Nelly</p>
+            <p>Mr Yulius</p>
+            <p>Mr Arif</p>
+            <p>Mr Adi</p>
+            <p>Mr Moses</p>
+            <p>Mr Aprin</p>
+            <p>Mr Marcel</p>
+            <p>Ms Una
+            </p>
+            <p>Mrs Cicih</p>
+            <p>Ms Yoan</p>
+            <p>Our Parents</p>
+            <p>Friends</p>
+
+        </div>
+
+        <div class="section">
+
+            <h2>CREATED BY</h2>
+
+            <p>Manggala Ahnaf Prabowo 💪🏽</p>
+            <p>Rakata Faqih Dewankara</p>
+            <p>Evano Benzema</p>
+
+
+        </div>
+
+        <div class="section">
+
+            <h2>✍️🔥 Absolute Class 🔥✍️</h2>
+
+
+
+        </div>
+
+
+    </div>
+
+    <!-- VIDEO PENUTUP -->
+
+    <div id="endingVideoWrap">
+        <video id="endingVideo" playsinline>
+            <source src="Last.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <!-- BUTTON -->
+
+    <button id="homeBtn" onclick="window.location.href='index.html'">
+
+        Return Home
+
+    </button>
+
+    <script>
+
+        // BINTANG
+
+        for (let i = 0; i < 120; i++) {
+
+            const star = document.createElement("div");
+
+            star.className = "star";
+
+            const size = Math.random() * 3;
+
+            star.style.width = size + "px";
+            star.style.height = size + "px";
+
+            star.style.left = Math.random() * 100 + "vw";
+            star.style.top = Math.random() * 100 + "vh";
+
+            star.style.animationDuration =
+                (Math.random() * 4 + 2) + "s";
+
+            document.body.appendChild(star);
+
+        }
+
+        // AMBIL DATA SISWA
+
+        let siswa = [];
+        try {
+            siswa = JSON.parse(localStorage.getItem("siswaData") || "[]");
+        } catch (e) {
+            siswa = [];
+        }
+
+        const list = document.getElementById("studentList");
+
+        if (!Array.isArray(siswa) || siswa.length === 0) {
+            list.innerHTML = "<p>Data siswa tidak ditemukan.</p>";
+        } else {
+            siswa.forEach(s => {
+                const p = document.createElement("p");
+                p.textContent = s.nama;
+                list.appendChild(p);
+            });
+        }
+
+        // ====== TIMELINE BARU ======
+        // 1. Intro tampil (0s - 5s, sudah diatur via CSS animation introFade)
+        // 2. Quote tampil sendirian setelah intro selesai
+        // 3. Quote hilang, credit scroll mulai
+        // 4. Setelah credit scroll selesai, video ending tampil (musik fade out bareng video muncul)
+        // 5. Video selesai diputar -> tombol Return Home muncul
+
+        const quoteEl = document.getElementById("quote");
+        const creditsEl = document.getElementById("credits");
+        const videoWrap = document.getElementById("endingVideoWrap");
+        const video = document.getElementById("endingVideo");
+        const homeBtn = document.getElementById("homeBtn");
+        const music = document.getElementById("endingMusic");
+
+        const INTRO_DURATION = 5000;      // durasi intro (samakan dgn animation introFade)
+        const QUOTE_HOLD = 4000;          // berapa lama quote ditampilkan setelah fade-in
+        const CREDIT_SCROLL_DURATION = 23000; // durasi animasi creditRoll (32s, sesuai CSS)
+        const VIDEO_MIN_PLAY_BEFORE_BTN = 4000; // jeda minimal video tampil sebelum tombol Return Home muncul
+
+        // video di-loop terus sampai user klik Return Home
+        video.loop = true;
+
+        // Step 1: setelah intro selesai, tampilkan quote
+        setTimeout(() => {
+            quoteEl.style.opacity = "1";
+
+            // Step 2: setelah quote ditampilkan beberapa saat, fade out quote & mulai credit scroll
+            setTimeout(() => {
+                quoteEl.style.opacity = "0";
+
+                setTimeout(() => {
+                    quoteEl.style.display = "none";
+                    // mulai jalankan animasi scroll credit dari posisi bawah (smooth, bukan langsung muncul)
+                    creditsEl.classList.add("roll");
+
+                    // Step 3: setelah credit scroll selesai, tampilkan video & mulai fade out musik
+                    setTimeout(() => {
+                        videoWrap.classList.add("show");
+                        video.play().catch(() => { });
+                        fadeOutMusic();
+
+                        // Step 4: tampilkan tombol Return Home setelah video berjalan sebentar
+                        // (video terus loop di belakang sampai user menekan tombol ini)
+                        setTimeout(() => {
+                            homeBtn.classList.add("show");
+                        }, VIDEO_MIN_PLAY_BEFORE_BTN);
+
+                    }, CREDIT_SCROLL_DURATION);
+
+                }, 800); // jeda singkat setelah quote fade-out, sebelum credit mulai scroll
+            }, QUOTE_HOLD);
+        }, INTRO_DURATION);
+
+        // Musik fade out pelan-pelan
+        function fadeOutMusic() {
+            let fade = setInterval(() => {
+                if (music.volume > 0.02) {
+                    music.volume = Math.max(0, music.volume - 0.02);
+                } else {
+                    music.volume = 0;
+                    music.pause();
+                    clearInterval(fade);
+                }
+            }, 100);
+        }
+
+        // fallback kalau video gagal load/play, tetap munculkan tombol setelah beberapa saat
+        video.addEventListener("error", () => {
+            homeBtn.classList.add("show");
+        });
+
+    </script>
+</body>
+
+</html>
